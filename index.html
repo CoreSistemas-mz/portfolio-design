@@ -1,103 +1,106 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CoreSistemas | Loja de Informática</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #f3f4f6; color: #1f2937; padding-bottom: 80px; }
-    header { background: #111827; color: #fff; padding: 20px; text-align: center; }
-    header p { color: #9ca3af; font-size: 0.9rem; margin-top: 5px; }
-    .container { max-width: 1000px; margin: 30px auto; padding: 0 15px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-    .card { background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
-    .img-box { height: 140px; background: #e5e7eb; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 12px; }
-    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .card p { font-size: 0.85rem; color: #6b7280; margin-bottom: 12px; }
-    .price { font-weight: bold; font-size: 1.1rem; color: #059669; margin-bottom: 12px; }
-    button { background: #2563eb; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    button:hover { background: #1d4ed8; }
-    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .btn-whats { background: #10b981; }
-    .btn-whats:hover { background: #059669; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernando Chacha | Portfólio de design gráfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2f4f;--fundo:#f3f6f9;--branco:#fff;--o:#f47a20;--b:#0a9fd8;--g:#7cb82f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Ubuntu,system-ui,sans-serif;background:var(--fundo);color:var(--navy);line-height:1.5}
+.wrap{width:min(1200px,92%);margin:auto}
+header{background:var(--navy);color:#fff;padding:clamp(3rem,9vw,7rem) 0 3rem}
+h1{font-size:clamp(2.6rem,8vw,6rem);line-height:1;letter-spacing:-.03em;max-width:11ch}
+header p{margin-top:1.5rem;max-width:52ch;font-weight:300;font-size:1.15rem}
+.faixa{height:10px;background:linear-gradient(90deg,var(--o) 33.3%,var(--b) 0 66.6%,var(--g) 0)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;padding:2rem 0}
+nav button{font:500 1rem Ubuntu,sans-serif;padding:.55rem 1.2rem;border:2px solid var(--navy);border-radius:99px;background:none;color:var(--navy);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--navy);color:#fff}
+.galeria{columns:3 300px;column-gap:1.75rem}
+.obra{break-inside:avoid;margin-bottom:2.25rem;background:var(--branco);border-bottom:6px solid var(--c);box-shadow:0 14px 30px -20px rgba(13,47,79,.5)}
+.o{--c:var(--o)}.b{--c:var(--b)}.g{--c:var(--g)}
+.obra[hidden]{display:none}
+.obra button{display:block;width:100%;border:0;background:none;cursor:zoom-in}
+img{display:block;max-width:100%;height:auto}
+figcaption{padding:1.1rem 1.25rem 1.25rem}
+h2{font-size:1.35rem;line-height:1.2}
+figcaption p{margin-top:.35rem;font-size:.95rem;color:#4a6076}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+dialog{margin:auto;border:0;background:none;max-width:95vw;max-height:95vh;text-align:center;color:#fff}
+dialog::backdrop{background:rgba(8,28,48,.93)}
+dialog img{max-height:82vh;width:auto;margin:auto}
+dialog p{margin:.8rem 0;font-weight:500}
+dialog button{font:500 1rem Ubuntu,sans-serif;padding:.5rem 1.4rem;border:0;border-radius:99px;cursor:pointer}
+footer{background:var(--navy);color:#fff;padding:2.5rem 0;margin-top:2rem}
+header a,footer a{color:#fff;text-underline-offset:4px;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
-
-  <header>
-    <h1>CoreSistemas</h1>
-    <p>Equipamentos e acessórios de informática com entrega rápida</p>
-  </header>
-
-  <div class="container">
-    <div class="grid" id="lista-produtos"></div>
-  </div>
-
-  <div class="cart-bar">
-    <div>
-      <strong id="qtd-itens">0 itens</strong> | Total: <strong id="total-valor">0 MT</strong>
-    </div>
-    <button class="btn-whats" onclick="finalizarWhatsApp()">Pedir no WhatsApp</button>
-  </div>
-
-  <script>
-    const produtos = [
-      { id: 1, nome: "Portátil Lenovo Core i5", desc: "8GB RAM, SSD 256GB, Ecrã 15.6\"", preco: 24500, icone: "💻" },
-      { id: 2, nome: "Rato Sem Fios Logitech", desc: "Ergonómico, pilha de longa duração", preco: 1200, icone: "🖱️" },
-      { id: 3, nome: "Teclado Mecânico RGB", desc: "Layout PT, switches silenciosos", preco: 3500, icone: "⌨️" },
-      { id: 4, nome: "Disco Externo 1TB USB 3.0", desc: "Alta velocidade para backups", preco: 4200, icone: "💾" },
-      { id: 5, nome: "Auscultadores com Microfone", desc: "Ideal para reuniões e jogos", preco: 1850, icone: "🎧" },
-      { id: 6, nome: "Cabo HDMI 2.0 (3 Metros)", desc: "Suporte 4K Ultra HD reforçado", preco: 650, icone: "🔌" }
-    ];
-
-    const telefoneLoja = "258840478351";
-
-    let carrinho = [];
-
-    function renderizarProdutos() {
-      const container = document.getElementById("lista-produtos");
-      container.innerHTML = produtos.map(p => 
-        '<div class="card">' +
-          '<div>' +
-            '<div class="img-box">' + p.icone + '</div>' +
-            '<h3>' + p.nome + '</h3>' +
-            '<p>' + p.desc + '</p>' +
-          '</div>' +
-          '<div>' +
-            '<div class="price">' + p.preco.toLocaleString('pt-MZ') + ' MT</div>' +
-            '<button onclick="adicionar(' + p.id + ')" style="width:100%">+ Adicionar</button>' +
-          '</div>' +
-        '</div>'
-      ).join("");
-    }
-
-    function adicionar(id) {
-      const item = produtos.find(p => p.id === id);
-      carrinho.push(item);
-      atualizarCarrinho();
-    }
-
-    function atualizarCarrinho() {
-      const total = carrinho.reduce((soma, item) => soma + item.preco, 0);
-      const textoItens = carrinho.length === 1 ? "1 item" : carrinho.length + " itens";
-      document.getElementById("qtd-itens").innerText = textoItens;
-      document.getElementById("total-valor").innerText = total.toLocaleString('pt-MZ') + " MT";
-    }
-
-    function finalizarWhatsApp() {
-      if (carrinho.length === 0) {
-        alert("Adicione pelo menos um produto ao carrinho primeiro!");
-        return;
-      }
-      const listaTexto = carrinho.map(i => "- " + i.nome + " (" + i.preco + " MT)").join("\n");
-      const total = carrinho.reduce((soma, item) => soma + item.preco, 0);
-      const mensagem = "Olá! Gostaria de encomendar os seguintes produtos:\n\n" + listaTexto + "\n\n*Total: " + total.toLocaleString('pt-MZ') + " MT*";
-      const url = "https://whatsapp.com" + telefoneLoja + "&text=" + encodeURIComponent(mensagem);
-      window.open(url, "_blank");
-    }
-
-    renderizarProdutos();
-  </script>
+<header><div class="wrap">
+<h1>Fernando Chacha</h1>
+<p>Portfólio de design gráfico. Cartazes, comunicados, campanhas e certificados criados para instituições de ensino.</p>
+<p><a href="mailto:fernandochacha.mz@gmail.com">fernandochacha.mz@gmail.com</a><br><a href="tel:+258840478351">840478351</a> ou <a href="tel:+258870478351">870478351</a></p>
+</div></header>
+<div class="faixa"></div>
+<main class="wrap">
+<nav aria-label="Filtrar trabalhos">
+<button type="button" data-f="todos" aria-pressed="true">Todos</button>
+<button type="button" data-f="escola" aria-pressed="false">Comunicação escolar</button>
+<button type="button" data-f="campanha" aria-pressed="false">Campanhas</button>
+<button type="button" data-f="infantil" aria-pressed="false">Centro infantil</button>
+<button type="button" data-f="certificado" aria-pressed="false">Certificados</button>
+</nav>
+<div class="galeria">
+<figure class="obra o" data-cat="escola">
+<button type="button" aria-label="Ampliar: Inscrições abertas 2027"><img src="imagens/inscricoes-2027.jpg" alt="Inscrições abertas 2027. Condições de ingresso e taxas do Colégio Pérola de Guava" width="1216" height="1600" loading="lazy"></button>
+<figcaption><h2>Inscrições abertas 2027</h2><p>Condições de ingresso e taxas do Colégio Pérola de Guava</p></figcaption>
+</figure>
+<figure class="obra b" data-cat="escola">
+<button type="button" aria-label="Ampliar: Pagamento de mensalidades"><img src="imagens/mensalidades.jpg" alt="Pagamento de mensalidades. Comunicado com calendário, multas e contas" width="1131" height="1600" loading="lazy"></button>
+<figcaption><h2>Pagamento de mensalidades</h2><p>Comunicado com calendário, multas e contas</p></figcaption>
+</figure>
+<figure class="obra b" data-cat="campanha">
+<button type="button" aria-label="Ampliar: Natação para todos"><img src="imagens/natacao.jpg" alt="Natação para todos. Campanha de verão para aulas de natação" width="1125" height="1125" loading="lazy"></button>
+<figcaption><h2>Natação para todos</h2><p>Campanha de verão para aulas de natação</p></figcaption>
+</figure>
+<figure class="obra o" data-cat="campanha">
+<button type="button" aria-label="Ampliar: Francês e natação"><img src="imagens/lingua-francesa.jpg" alt="Francês e natação. Cartaz de curso de língua francesa" width="1808" height="2560" loading="lazy"></button>
+<figcaption><h2>Francês e natação</h2><p>Cartaz de curso de língua francesa</p></figcaption>
+</figure>
+<figure class="obra g" data-cat="infantil">
+<button type="button" aria-label="Ampliar: Dream School: ingresso e taxas"><img src="imagens/dream-school-taxas.jpg" alt="Dream School: ingresso e taxas. Panfleto informativo para o ano lectivo de 2026" width="1810" height="2560" loading="lazy"></button>
+<figcaption><h2>Dream School: ingresso e taxas</h2><p>Panfleto informativo para o ano lectivo de 2026</p></figcaption>
+</figure>
+<figure class="obra o" data-cat="infantil">
+<button type="button" aria-label="Ampliar: Dream School: promoção 2026"><img src="imagens/dream-school-promocao.jpg" alt="Dream School: promoção 2026. Cartaz promocional de inscrições" width="904" height="1280" loading="lazy"></button>
+<figcaption><h2>Dream School: promoção 2026</h2><p>Cartaz promocional de inscrições</p></figcaption>
+</figure>
+<figure class="obra b" data-cat="certificado">
+<button type="button" aria-label="Ampliar: Certificado Pérola Brilhante"><img src="imagens/certificado-perola.jpg" alt="Certificado Pérola Brilhante. Distinção de mérito escolar" width="1600" height="1131" loading="lazy"></button>
+<figcaption><h2>Certificado Pérola Brilhante</h2><p>Distinção de mérito escolar</p></figcaption>
+</figure>
+<figure class="obra g" data-cat="certificado">
+<button type="button" aria-label="Ampliar: Certificado Miss Pérola 2026"><img src="imagens/certificado-miss.jpg" alt="Certificado Miss Pérola 2026. Modelo para concurso de desfile" width="1600" height="1131" loading="lazy"></button>
+<figcaption><h2>Certificado Miss Pérola 2026</h2><p>Modelo para concurso de desfile</p></figcaption>
+</figure>
+</div>
+</main>
+<footer><div class="wrap"><strong>Fernando Chacha</strong><br><a href="mailto:fernandochacha.mz@gmail.com">fernandochacha.mz@gmail.com</a><br><a href="tel:+258840478351">840478351</a> ou <a href="tel:+258870478351">870478351</a></div></footer>
+<dialog><img alt=""><p></p><form method="dialog"><button>Fechar</button></form></dialog>
+<script>
+const filtros=document.querySelectorAll('nav button'), d=document.querySelector('dialog');
+filtros.forEach(b=>b.onclick=()=>{
+  filtros.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.obra').forEach(o=>o.hidden=b.dataset.f!=='todos'&&o.dataset.cat!==b.dataset.f);
+});
+document.querySelectorAll('.obra button').forEach(b=>b.onclick=()=>{
+  const i=b.querySelector('img');
+  d.querySelector('img').src=i.src; d.querySelector('img').alt=i.alt;
+  d.querySelector('p').textContent=b.closest('figure').querySelector('h2').textContent;
+  d.showModal();
+});
+d.onclick=e=>{if(e.target===d)d.close()};
+</script>
 </body>
 </html>
