@@ -1,106 +1,824 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fernando Chacha | Portfólio de design gráfico</title>
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0d2f4f;--fundo:#f3f6f9;--branco:#fff;--o:#f47a20;--b:#0a9fd8;--g:#7cb82f}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Ubuntu,system-ui,sans-serif;background:var(--fundo);color:var(--navy);line-height:1.5}
-.wrap{width:min(1200px,92%);margin:auto}
-header{background:var(--navy);color:#fff;padding:clamp(3rem,9vw,7rem) 0 3rem}
-h1{font-size:clamp(2.6rem,8vw,6rem);line-height:1;letter-spacing:-.03em;max-width:11ch}
-header p{margin-top:1.5rem;max-width:52ch;font-weight:300;font-size:1.15rem}
-.faixa{height:10px;background:linear-gradient(90deg,var(--o) 33.3%,var(--b) 0 66.6%,var(--g) 0)}
-nav{display:flex;flex-wrap:wrap;gap:.5rem;padding:2rem 0}
-nav button{font:500 1rem Ubuntu,sans-serif;padding:.55rem 1.2rem;border:2px solid var(--navy);border-radius:99px;background:none;color:var(--navy);cursor:pointer}
-nav button[aria-pressed=true]{background:var(--navy);color:#fff}
-.galeria{columns:3 300px;column-gap:1.75rem}
-.obra{break-inside:avoid;margin-bottom:2.25rem;background:var(--branco);border-bottom:6px solid var(--c);box-shadow:0 14px 30px -20px rgba(13,47,79,.5)}
-.o{--c:var(--o)}.b{--c:var(--b)}.g{--c:var(--g)}
-.obra[hidden]{display:none}
-.obra button{display:block;width:100%;border:0;background:none;cursor:zoom-in}
-img{display:block;max-width:100%;height:auto}
-figcaption{padding:1.1rem 1.25rem 1.25rem}
-h2{font-size:1.35rem;line-height:1.2}
-figcaption p{margin-top:.35rem;font-size:.95rem;color:#4a6076}
-:focus-visible{outline:3px solid var(--o);outline-offset:3px}
-dialog{margin:auto;border:0;background:none;max-width:95vw;max-height:95vh;text-align:center;color:#fff}
-dialog::backdrop{background:rgba(8,28,48,.93)}
-dialog img{max-height:82vh;width:auto;margin:auto}
-dialog p{margin:.8rem 0;font-weight:500}
-dialog button{font:500 1rem Ubuntu,sans-serif;padding:.5rem 1.4rem;border:0;border-radius:99px;cursor:pointer}
-footer{background:var(--navy);color:#fff;padding:2.5rem 0;margin-top:2rem}
-header a,footer a{color:#fff;text-underline-offset:4px;overflow-wrap:anywhere}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<h2>Fernando Chacha</h2>
-<p>Portfólio de design gráfico. Cartazes, comunicados, campanhas e certificados criados para instituições de ensino.</p>
-<p><a href="mailto:fernandochacha.mz@gmail.com">fernandochacha.mz@gmail.com</a><br><a href="tel:+258840478351">840478351</a> ou <a href="tel:+258870478351">870478351</a></p>
-</div></header>
-<div class="faixa"></div>
-<main class="wrap">
-<nav aria-label="Filtrar trabalhos">
-<button type="button" data-f="todos" aria-pressed="true">Todos</button>
-<button type="button" data-f="escola" aria-pressed="false">Comunicação escolar</button>
-<button type="button" data-f="campanha" aria-pressed="false">Campanhas</button>
-<button type="button" data-f="infantil" aria-pressed="false">Centro infantil</button>
-<button type="button" data-f="certificado" aria-pressed="false">Certificados</button>
-</nav>
-<div class="galeria">
-<figure class="obra o" data-cat="escola">
-<button type="button" aria-label="Ampliar: Inscrições abertas 2027"><img src="inscricoes-2027.jpg" alt="Inscrições abertas 2027. Condições de ingresso e taxas do Colégio Pérola de Guava" width="1216" height="1600" loading="lazy"></button>
-<figcaption><h2>Inscrições abertas 2027</h2><p>Condições de ingresso e taxas do Colégio Pérola de Guava</p></figcaption>
-</figure>
-<figure class="obra b" data-cat="escola">
-<button type="button" aria-label="Ampliar: Pagamento de mensalidades"><img src="mensalidades.jpg" alt="Pagamento de mensalidades. Comunicado com calendário, multas e contas" width="1131" height="1600" loading="lazy"></button>
-<figcaption><h2>Pagamento de mensalidades</h2><p>Comunicado com calendário, multas e contas</p></figcaption>
-</figure>
-<figure class="obra b" data-cat="campanha">
-<button type="button" aria-label="Ampliar: Natação para todos"><img src="natacao.jpg" alt="Natação para todos. Campanha de verão para aulas de natação" width="1125" height="1125" loading="lazy"></button>
-<figcaption><h2>Natação para todos</h2><p>Campanha de verão para aulas de natação</p></figcaption>
-</figure>
-<figure class="obra o" data-cat="campanha">
-<button type="button" aria-label="Ampliar: Francês e natação"><img src="lingua-francesa.jpg" alt="Francês e natação. Cartaz de curso de língua francesa" width="1808" height="2560" loading="lazy"></button>
-<figcaption><h2>Francês e natação</h2><p>Cartaz de curso de língua francesa</p></figcaption>
-</figure>
-<figure class="obra g" data-cat="infantil">
-<button type="button" aria-label="Ampliar: Dream School: ingresso e taxas"><img src="dream-school-taxas.jpg" alt="Dream School: ingresso e taxas. Panfleto informativo para o ano lectivo de 2026" width="1810" height="2560" loading="lazy"></button>
-<figcaption><h2>Dream School: ingresso e taxas</h2><p>Panfleto informativo para o ano lectivo de 2026</p></figcaption>
-</figure>
-<figure class="obra o" data-cat="infantil">
-<button type="button" aria-label="Ampliar: Dream School: promoção 2026"><img src="dream-school-promocao.jpg" alt="Dream School: promoção 2026. Cartaz promocional de inscrições" width="904" height="1280" loading="lazy"></button>
-<figcaption><h2>Dream School: promoção 2026</h2><p>Cartaz promocional de inscrições</p></figcaption>
-</figure>
-<figure class="obra b" data-cat="certificado">
-<button type="button" aria-label="Ampliar: Certificado Pérola Brilhante"><img src="certificado-perola.jpg" alt="Certificado Pérola Brilhante. Distinção de mérito escolar" width="1600" height="1131" loading="lazy"></button>
-<figcaption><h2>Certificado Pérola Brilhante</h2><p>Distinção de mérito escolar</p></figcaption>
-</figure>
-<figure class="obra g" data-cat="certificado">
-<button type="button" aria-label="Ampliar: Certificado Miss Pérola 2026"><img src="certificado-miss.jpg" alt="Certificado Miss Pérola 2026. Modelo para concurso de desfile" width="1600" height="1131" loading="lazy"></button>
-<figcaption><h2>Certificado Miss Pérola 2026</h2><p>Modelo para concurso de desfile</p></figcaption>
-</figure>
+\<!DOCTYPE html>
+
+\<html lang="pt"> \<head> \<meta charset="utf-8"> \<meta name="viewport" content="width=device-width, initial-scale=1">
+
+\<title>Fernando Chacha | Portfólio Profissional\</title>
+
+\<meta name="description" content="Portfólio profissional de Fernando Chacha. Desenvolvimento web, design gráfico, soluções digitais e tecnologias de informação.">
+
+\<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+\<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+\<link href="[https://fonts.googleapis.com/css2?family=Ubuntu\:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Ubuntu\:wght@300;400;500;600;700\&display=swap)" rel="stylesheet">
+
+\<style>
+\:root {
+&#x20; \--navy: #0d2f4f;
+&#x20; \--fundo: #f3f6f9;
+&#x20; \--branco: #fff;
+&#x20; \--o: #f47a20;
+&#x20; \--b: #0a9fd8;
+&#x20; \--g: #7cb82f;
+&#x20; \--texto: #4a6076;
+}
+
+\* {
+&#x20; box-sizing: border-box;
+&#x20; margin: 0;
+&#x20; padding: 0;
+}
+
+html {
+&#x20; scroll-behavior: smooth;
+}
+
+body {
+&#x20; font-family: Ubuntu, system-ui, sans-serif;
+&#x20; background: var(--fundo);
+&#x20; color: var(--navy);
+&#x20; line-height: 1.6;
+}
+
+.wrap {
+&#x20; width: min(1200px, 92%);
+&#x20; margin: auto;
+}
+
+/\* HEADER \*/
+
+header {
+&#x20; background: var(--navy);
+&#x20; color: white;
+&#x20; padding: clamp(3rem, 9vw, 6rem) 0 3.5rem;
+}
+
+.header-content {
+&#x20; max-width: 850px;
+}
+
+.header-label {
+&#x20; display: inline-block;
+&#x20; color: #8ed7f3;
+&#x20; font-size: .85rem;
+&#x20; font-weight: 700;
+&#x20; text-transform: uppercase;
+&#x20; letter-spacing: .15em;
+&#x20; margin-bottom: 1rem;
+}
+
+header h1 {
+&#x20; font-size: clamp(2.8rem, 8vw, 5.5rem);
+&#x20; line-height: 1;
+&#x20; letter-spacing: -.04em;
+}
+
+header h2 {
+&#x20; font-size: clamp(1.1rem, 3vw, 1.5rem);
+&#x20; font-weight: 400;
+&#x20; margin-top: 1.2rem;
+&#x20; color: #d4e5f1;
+}
+
+header p {
+&#x20; margin-top: 1.2rem;
+&#x20; max-width: 650px;
+&#x20; color: #d4e5f1;
+&#x20; font-weight: 300;
+&#x20; font-size: 1.05rem;
+}
+
+.header-contact {
+&#x20; display: flex;
+&#x20; flex-wrap: wrap;
+&#x20; gap: 1.2rem;
+&#x20; margin-top: 1.8rem;
+}
+
+header a {
+&#x20; color: white;
+&#x20; text-underline-offset: 4px;
+&#x20; overflow-wrap: anywhere;
+}
+
+.faixa {
+&#x20; height: 8px;
+&#x20; background: linear-gradient(
+&#x20;   90deg,
+&#x20;   var(--o) 33.3%,
+&#x20;   var(--b) 0 66.6%,
+&#x20;   var(--g) 0
+&#x20; );
+}
+
+/\* NAVIGATION \*/
+
+nav {
+&#x20; display: flex;
+&#x20; flex-wrap: wrap;
+&#x20; gap: .6rem;
+&#x20; padding: 2.5rem 0;
+}
+
+nav button {
+&#x20; font: 500 .95rem Ubuntu, sans-serif;
+&#x20; padding: .65rem 1.2rem;
+&#x20; border: 2px solid var(--navy);
+&#x20; border-radius: 99px;
+&#x20; background: none;
+&#x20; color: var(--navy);
+&#x20; cursor: pointer;
+&#x20; transition: .2s;
+}
+
+nav button\:hover,
+nav button[aria-pressed="true"] {
+&#x20; background: var(--navy);
+&#x20; color: white;
+}
+
+/\* SECTION TITLES \*/
+
+.section-label {
+&#x20; color: var(--b);
+&#x20; font-size: .8rem;
+&#x20; font-weight: 700;
+&#x20; text-transform: uppercase;
+&#x20; letter-spacing: .15em;
+}
+
+.section-title {
+&#x20; font-size: clamp(1.9rem, 5vw, 2.8rem);
+&#x20; line-height: 1.2;
+&#x20; margin: .5rem 0 .7rem;
+}
+
+.section-intro {
+&#x20; color: var(--texto);
+&#x20; max-width: 680px;
+&#x20; margin-bottom: 2rem;
+}
+
+/\* WEB DEVELOPMENT \*/
+
+.web-section {
+&#x20; padding: 0 0 4rem;
+&#x20; scroll-margin-top: 20px;
+}
+
+.web-project {
+&#x20; display: grid;
+&#x20; grid-template-columns: 1.4fr 1fr;
+&#x20; background: white;
+&#x20; border-radius: 8px;
+&#x20; overflow: hidden;
+&#x20; box-shadow: 0 14px 35px -20px rgba(13,47,79,.4);
+}
+
+.web-project-image {
+&#x20; background: #e5edf4;
+&#x20; padding: 1rem;
+&#x20; display: flex;
+&#x20; align-items: center;
+&#x20; min-height: 350px;
+}
+
+.web-project-image img {
+&#x20; width: 100%;
+&#x20; height: auto;
+&#x20; display: block;
+&#x20; box-shadow: 0 5px 20px rgba(13,47,79,.12);
+}
+
+.web-project-info {
+&#x20; padding: clamp(1.5rem, 4vw, 3rem);
+&#x20; display: flex;
+&#x20; flex-direction: column;
+&#x20; justify-content: center;
+}
+
+.project-number {
+&#x20; color: var(--b);
+&#x20; font-size: .8rem;
+&#x20; font-weight: 700;
+&#x20; letter-spacing: .1em;
+&#x20; text-transform: uppercase;
+}
+
+.web-project-info h3 {
+&#x20; font-size: clamp(1.5rem, 3vw, 2rem);
+&#x20; line-height: 1.2;
+&#x20; margin: .7rem 0 1rem;
+}
+
+.web-project-info p {
+&#x20; color: var(--texto);
+&#x20; margin-bottom: 1rem;
+}
+
+.web-project-info ul {
+&#x20; padding-left: 1.2rem;
+&#x20; color: var(--texto);
+&#x20; margin-bottom: 1.7rem;
+}
+
+.web-project-info li {
+&#x20; margin-bottom: .45rem;
+}
+
+.project-link {
+&#x20; display: inline-block;
+&#x20; width: fit-content;
+&#x20; background: var(--navy);
+&#x20; color: white;
+&#x20; text-decoration: none;
+&#x20; padding: .8rem 1.3rem;
+&#x20; border-radius: 5px;
+&#x20; font-weight: 500;
+&#x20; transition: .2s;
+}
+
+.project-link\:hover {
+&#x20; background: var(--b);
+&#x20; transform: translateY(-2px);
+}
+
+/\* DESIGN GALLERY \*/
+
+.design-section {
+&#x20; padding-bottom: 2rem;
+&#x20; scroll-margin-top: 20px;
+}
+
+.galeria {
+&#x20; columns: 3 300px;
+&#x20; column-gap: 1.75rem;
+}
+
+.obra {
+&#x20; break-inside: avoid;
+&#x20; margin-bottom: 2.25rem;
+&#x20; background: var(--branco);
+&#x20; border-bottom: 6px solid var(--c);
+&#x20; box-shadow: 0 14px 30px -20px rgba(13,47,79,.5);
+}
+
+.o { --c: var(--o); }
+.b { --c: var(--b); }
+.g { --c: var(--g); }
+
+.obra[hidden] {
+&#x20; display: none;
+}
+
+.obra button {
+&#x20; display: block;
+&#x20; width: 100%;
+&#x20; border: 0;
+&#x20; background: none;
+&#x20; cursor: zoom-in;
+}
+
+.obra img {
+&#x20; display: block;
+&#x20; max-width: 100%;
+&#x20; height: auto;
+}
+
+figcaption {
+&#x20; padding: 1.1rem 1.25rem 1.25rem;
+}
+
+figcaption h3 {
+&#x20; font-size: 1.2rem;
+&#x20; line-height: 1.3;
+}
+
+figcaption p {
+&#x20; margin-top: .35rem;
+&#x20; font-size: .95rem;
+&#x20; color: var(--texto);
+}
+
+/\* LIGHTBOX \*/
+
+\:focus-visible {
+&#x20; outline: 3px solid var(--o);
+&#x20; outline-offset: 3px;
+}
+
+dialog {
+&#x20; margin: auto;
+&#x20; border: 0;
+&#x20; background: none;
+&#x20; max-width: 95vw;
+&#x20; max-height: 95vh;
+&#x20; text-align: center;
+&#x20; color: white;
+}
+
+dialog::backdrop {
+&#x20; background: rgba(8,28,48,.93);
+}
+
+dialog img {
+&#x20; max-height: 82vh;
+&#x20; max-width: 95vw;
+&#x20; width: auto;
+&#x20; margin: auto;
+}
+
+dialog p {
+&#x20; margin: .8rem 0;
+&#x20; font-weight: 500;
+}
+
+dialog button {
+&#x20; font: 500 1rem Ubuntu, sans-serif;
+&#x20; padding: .6rem 1.5rem;
+&#x20; border: 0;
+&#x20; border-radius: 99px;
+&#x20; cursor: pointer;
+}
+
+/\* FOOTER \*/
+
+footer {
+&#x20; background: var(--navy);
+&#x20; color: white;
+&#x20; padding: 2.8rem 0;
+&#x20; margin-top: 2rem;
+}
+
+footer strong {
+&#x20; font-size: 1.2rem;
+}
+
+footer p {
+&#x20; color: #d4e5f1;
+&#x20; margin-top: .5rem;
+}
+
+footer a {
+&#x20; color: white;
+&#x20; text-underline-offset: 4px;
+}
+
+.footer-bottom {
+&#x20; margin-top: 1.8rem;
+&#x20; padding-top: 1rem;
+&#x20; border-top: 1px solid rgba(255,255,255,.2);
+&#x20; font-size: .85rem;
+&#x20; color: #d4e5f1;
+}
+
+/\* RESPONSIVE \*/
+
+@media(max-width: 750px) {
+
+&#x20; header {
+&#x20;   padding: 3.5rem 0 2.5rem;
+&#x20; }
+
+&#x20; .header-contact {
+&#x20;   flex-direction: column;
+&#x20;   gap: .5rem;
+&#x20; }
+
+&#x20; .web-project {
+&#x20;   grid-template-columns: 1fr;
+&#x20; }
+
+&#x20; .web-project-image {
+&#x20;   min-height: auto;
+&#x20;   padding: .7rem;
+&#x20; }
+
+&#x20; .web-project-info {
+&#x20;   padding: 1.5rem;
+&#x20; }
+
+&#x20; .galeria {
+&#x20;   columns: 2 220px;
+&#x20;   column-gap: 1rem;
+&#x20; }
+
+&#x20; .obra {
+&#x20;   margin-bottom: 1.2rem;
+&#x20; }
+
+&#x20; nav {
+&#x20;   gap: .5rem;
+&#x20;   padding: 1.8rem 0;
+&#x20; }
+
+&#x20; nav button {
+&#x20;   font-size: .85rem;
+&#x20;   padding: .5rem .9rem;
+&#x20; }
+}
+
+@media(max-width: 480px) {
+&#x20; .galeria {
+&#x20;   columns: 1;
+&#x20; }
+
+&#x20; .section-title {
+&#x20;   font-size: 1.9rem;
+&#x20; }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<!-- HEADER -->
+
+\<header>
+&#x20; \<div class="wrap header-content">
+
+```
+<span class="header-label">
+  Portfólio profissional
+</span>
+
+<h1>Fernando Chacha</h1>
+
+<h2>Técnico de Tecnologias de Informação</h2>
+
+<p>
+  Desenvolvimento web, design gráfico e suporte técnico.
+  Experiência na criação de soluções digitais, comunicação
+  visual e prestação de serviços tecnológicos a instituições.
+</p>
+
+<div class="header-contact">
+  <a href="mailto:fernandochacha.mz@gmail.com">
+    ✉ fernandochacha.mz@gmail.com
+  </a>
+
+  <a href="tel:+258840478351">
+    ☎ 840 478 351
+  </a>
+
+  <a href="tel:+258870478351">
+    ☎ 870 478 351
+  </a>
 </div>
-</main>
-<footer><div class="wrap"><strong>Fernando Chacha</strong><br><a href="mailto:fernandochacha.mz@gmail.com">fernandochacha.mz@gmail.com</a><br><a href="tel:+258840478351">840478351</a> ou <a href="tel:+258870478351">870478351</a></div></footer>
-<dialog><img alt=""><p></p><form method="dialog"><button>Fechar</button></form></dialog>
-<script>
-const filtros=document.querySelectorAll('nav button'), d=document.querySelector('dialog');
-filtros.forEach(b=>b.onclick=()=>{
-  filtros.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.obra').forEach(o=>o.hidden=b.dataset.f!=='todos'&&o.dataset.cat!==b.dataset.f);
-});
-document.querySelectorAll('.obra button').forEach(b=>b.onclick=()=>{
-  const i=b.querySelector('img');
-  d.querySelector('img').src=i.src; d.querySelector('img').alt=i.alt;
-  d.querySelector('p').textContent=b.closest('figure').querySelector('h2').textContent;
-  d.showModal();
-});
-d.onclick=e=>{if(e.target===d)d.close()};
-</script>
-</body>
-</html>
+```
+
+&#x20; \</div>
+\</header>
+
+\<div class="faixa">\</div>
+
+\<main class="wrap">
+
+&#x20; \<!-- FILTERS -->
+
+&#x20; \<nav aria-label="Filtrar trabalhos de design gráfico">
+
+```
+<button type="button" data-f="todos" aria-pressed="true">
+  Todos
+</button>
+
+<button type="button" data-f="escola" aria-pressed="false">
+  Comunicação escolar
+</button>
+
+<button type="button" data-f="campanha" aria-pressed="false">
+  Campanhas
+</button>
+
+<button type="button" data-f="infantil" aria-pressed="false">
+  Centro infantil
+</button>
+
+<button type="button" data-f="certificado" aria-pressed="false">
+  Certificados
+</button>
+```
+
+&#x20; \</nav>
+
+&#x20; \<!-- WEB DEVELOPMENT -->
+
+&#x20; \<section class="web-section" id="desenvolvimento-web">
+
+```
+<span class="section-label">
+  Desenvolvimento Web
+</span>
+
+<h2 class="section-title">
+  Websites e soluções digitais
+</h2>
+
+<p class="section-intro">
+  Participação no desenvolvimento e implementação de
+  soluções web destinadas a instituições e organizações,
+  com foco na apresentação de informação e disponibilização
+  de serviços digitais.
+</p>
+
+<article class="web-project">
+
+  <div class="web-project-image">
+
+    <img
+      src="provedor-justica-home.webp"
+      alt="Página inicial do website do Gabinete do Provedor de Justiça de Moçambique"
+      width="1644"
+      height="891"
+      loading="lazy"
+    >
+
+  </div>
+
+  <div class="web-project-info">
+
+    <span class="project-number">
+      Projecto institucional · 01
+    </span>
+
+    <h3>
+      Gabinete do Provedor de Justiça
+    </h3>
+
+    <p>
+      Participação no desenvolvimento de website
+      institucional para o Gabinete do Provedor de Justiça
+      de Moçambique, destinado à divulgação de informações,
+      actividades e serviços disponibilizados ao cidadão.
+    </p>
+
+    <ul>
+      <li>Estrutura e apresentação institucional;</li>
+      <li>Organização e disponibilização de conteúdos;</li>
+      <li>Secções de notícias e documentos;</li>
+      <li>Área de contactos e apresentação de queixas.</li>
+    </ul>
+
+    <a
+      href="https://www.provedor-justica.org.mz"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="project-link"
+    >
+      Visitar website ↗
+    </a>
+
+  </div>
+
+</article>
+```
+
+&#x20; \</section>
+
+&#x20; \<!-- GRAPHIC DESIGN -->
+
+&#x20; \<section class="design-section" id="design-grafico">
+
+```
+<span class="section-label">
+  Design Gráfico
+</span>
+
+<h2 class="section-title">
+  Comunicação e identidade visual
+</h2>
+
+<p class="section-intro">
+  Criação de materiais gráficos para comunicação
+  institucional, campanhas promocionais, divulgação
+  de serviços e eventos.
+</p>
+
+<div class="galeria">
+
+  <figure class="obra o" data-cat="escola">
+
+    <button type="button" aria-label="Ampliar: Inscrições abertas 2027">
+
+      <img
+        src="inscricoes-2027.jpg"
+        alt="Inscrições abertas 2027. Condições de ingresso e taxas do Colégio Pérola de Guava"
+        width="1216"
+        height="1600"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Inscrições abertas 2027</h3>
+      <p>Condições de ingresso e taxas do Colégio Pérola de Guava</p>
+    </figcaption>
+
+  </figure>
+
+  <figure class="obra b" data-cat="escola">
+
+    <button type="button" aria-label="Ampliar: Pagamento de mensalidades">
+
+      <img
+        src="mensalidades.jpg"
+        alt="Pagamento de mensalidades. Comunicado com calendário, multas e contas"
+        width="1131"
+        height="1600"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Pagamento de mensalidades</h3>
+      <p>Comunicado com calendário, multas e contas</p>
+    </figcaption>
+
+  </figure>
+
+  <figure class="obra b" data-cat="campanha">
+
+    <button type="button" aria-label="Ampliar: Natação para todos">
+
+      <img
+        src="natacao.jpg"
+        alt="Natação para todos. Campanha de verão para aulas de natação"
+        width="1125"
+        height="1125"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Natação para todos</h3>
+      <p>Campanha de verão para aulas de natação</p>
+    </figcaption>
+
+  </figure>
+
+  <figure class="obra o" data-cat="campanha">
+
+    <button type="button" aria-label="Ampliar: Francês e natação">
+
+      <img
+        src="lingua-francesa.jpg"
+        alt="Francês e natação. Cartaz de curso de língua francesa"
+        width="1808"
+        height="2560"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Francês e natação</h3>
+      <p>Cartaz de curso de língua francesa</p>
+    </figcaption>
+
+  </figure>
+
+  <figure class="obra g" data-cat="infantil">
+
+    <button type="button" aria-label="Ampliar: Dream School: ingresso e taxas">
+
+      <img
+        src="dream-school-taxas.jpg"
+        alt="Dream School: ingresso e taxas. Panfleto informativo para o ano lectivo de 2026"
+        width="1810"
+        height="2560"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Dream School: ingresso e taxas</h3>
+      <p>Panfleto informativo para o ano lectivo de 2026</p>
+    </figcaption>
+
+  </figure>
+
+  <figure class="obra o" data-cat="infantil">
+
+    <button type="button" aria-label="Ampliar: Dream School: promoção 2026">
+
+      <img
+        src="dream-school-promocao.jpg"
+        alt="Dream School: promoção 2026. Cartaz promocional de inscrições"
+        width="904"
+        height="1280"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Dream School: promoção 2026</h3>
+      <p>Cartaz promocional de inscrições</p>
+    </figcaption>
+
+  </figure>
+
+  <figure class="obra b" data-cat="certificado">
+
+    <button type="button" aria-label="Ampliar: Certificado Pérola Brilhante">
+
+      <img
+        src="certificado-perola.jpg"
+        alt="Certificado Pérola Brilhante. Distinção de mérito escolar"
+        width="1600"
+        height="1131"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Certificado Pérola Brilhante</h3>
+      <p>Distinção de mérito escolar</p>
+    </figcaption>
+
+  </figure>
+
+  <figure class="obra g" data-cat="certificado">
+
+    <button type="button" aria-label="Ampliar: Certificado Miss Pérola 2026">
+
+      <img
+        src="certificado-miss.jpg"
+        alt="Certificado Miss Pérola 2026. Modelo para concurso de desfile"
+        width="1600"
+        height="1131"
+        loading="lazy"
+      >
+
+    </button>
+
+    <figcaption>
+      <h3>Certificado Miss Pérola 2026</h3>
+      <p>Modelo para concurso de desfile</p>
+    </figcaption>
+
+  </figure>
+
+</div>
+```
+
+&#x20; \</section>
+
+\</main>
+
+\<!-- FOOTER -->
+
+\<footer>
+
+&#x20; \<div class="wrap">
+
+```
+<strong>Fernando Chacha</strong>
+
+<p>
+  Técnico de Tecnologias de Informação
+</p>
+
+<p>
+  <a href="mailto:fernandochacha.mz@gmail.com">
+    fernandochacha.mz@gmail.com
+  </a>
+</p>
+
+<p>
+  <a href="tel:+258840478351">840 478 351</a>
+  &nbsp; | &nbsp;
+  <a href="tel:+258870478351">870 478 351</a>
+</p>
+
+<div class="footer-bottom">
+  © 2026 Fernando Chacha. Portfólio profissional.
+</div>
+```
+
+&#x20; \</div>
+
+\</footer>
+
+\<!-- IMAGE MODAL -->
+
+\<dialog aria-label="Visualização ampliada do trabalho">
+
+&#x20; \<img alt="">
+
+&#x20; \<p>\</p>
+
+&#x20; \<form method="dialog">
+&#x20;   \<button type="submit">Fechar\</button>
+&#x20; \</form>
+
+\</dialog>
+
+\<script>  // FILTROS DA GALERIA  const filtros = document.querySelectorAll('nav button');  filtros.forEach(botao => {    botao.addEventListener('click', () => {      filtros.forEach(item => {       item.setAttribute('aria-pressed', item === botao);     });      document.querySelectorAll('.obra').forEach(obra => {        obra.hidden =         botao.dataset.f !== 'todos' &&         obra.dataset.cat !== botao.dataset.f;      });    });  });  // AMPLIAÇÃO DAS IMAGENS  const dialog = document.querySelector('dialog');  document.querySelectorAll('.obra button').forEach(botao => {    botao.addEventListener('click', () => {      const imagem = botao.querySelector('img');      dialog.querySelector('img').src = imagem.src;      dialog.querySelector('img').alt = imagem.alt;      dialog.querySelector('p').textContent =       botao.closest('figure').querySelector('h3').textContent;      dialog.showModal();    });  });  // FECHAR AO CLICAR FORA DA IMAGEM  dialog.addEventListener('click', evento => {    if (evento.target === dialog) {     dialog.close();   }  });  \</script>
+
+\</body> \</html>
